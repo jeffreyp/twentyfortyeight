@@ -467,6 +467,13 @@
     document.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
   });
 
+  // iOS Safari also zooms on double-tap; that still fires a dblclick we can cancel.
+  document.addEventListener(
+    "dblclick",
+    function (e) { e.preventDefault(); },
+    { passive: false }
+  );
+
   els.gameContainer.addEventListener(
     "touchend",
     function (e) {
