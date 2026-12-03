@@ -37,6 +37,7 @@
   var keepPlaying = false;
   var gameOver = false;
   var animating = false;
+  var pendingMoveTimer = null;
 
   function getBestScore() {
     try {
@@ -226,7 +227,8 @@
     animating = true;
     render();
 
-    window.setTimeout(function () {
+    pendingMoveTimer = window.setTimeout(function () {
+      pendingMoveTimer = null;
       tiles.forEach(function (t) {
         if (t.mergingInto) t.removed = true;
       });
@@ -400,6 +402,12 @@
   }
 
   function newGame() {
+    // Cancel a move animation still in flight, or its callback would
+    // mutate the fresh game (extra tile, stale score, win overlay).
+    if (pendingMoveTimer !== null) {
+      window.clearTimeout(pendingMoveTimer);
+      pendingMoveTimer = null;
+    }
     tiles = [];
     tileEls.forEach(function (el) {
       el.remove();
