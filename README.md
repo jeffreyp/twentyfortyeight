@@ -20,6 +20,16 @@ npm start   # serves public/ locally for preview
 
 Then open the printed local URL in a browser.
 
+## Testing
+
+Tests run the real `public/index.html` + `public/game.js` in jsdom, driving
+them through keyboard/click events like a browser would:
+
+```bash
+npm install
+npm test
+```
+
 ## Deployment
 
 Hosted on GitHub Pages, deployed from the `public/` folder via the `gh-pages`
